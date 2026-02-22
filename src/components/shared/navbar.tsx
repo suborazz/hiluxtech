@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X, ArrowRight, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -79,11 +80,17 @@ const Navbar = () => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-screen-2xl">
                 <div className="flex items-center justify-between">
                     {/* Logo - optimized for 320px with shrink-0 and max-width logic to prevent wrapping */}
-                    <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center transform transition-transform group-hover:rotate-12 duration-300 shadow-lg shadow-primary/20 shrink-0">
-                            <span className="text-white font-black text-lg sm:text-xl uppercase italic">H</span>
+                    <Link href="/" className="flex items-center gap-3 sm:gap-4 group shrink-0">
+                        <div className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0 transform transition-transform group-hover:scale-110 duration-300">
+                            <Image
+                                src="/logo.png"
+                                alt="Hilux Technology"
+                                fill
+                                className="object-contain"
+                                priority
+                            />
                         </div>
-                        <span className="text-base sm:text-xl font-bold tracking-tight text-foreground truncate max-w-[140px] sm:max-w-none">
+                        <span className="text-lg sm:text-2xl font-black tracking-tighter text-foreground truncate max-w-[160px] sm:max-w-none">
                             Hilux <span className="text-primary">Technology</span>
                         </span>
                     </Link>

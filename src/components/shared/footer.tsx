@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Github, Twitter, Linkedin, Mail, MapPin, Phone, Instagram, Facebook } from "lucide-react";
 
 const Footer = () => {
@@ -42,11 +43,16 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Column */}
           <div className="space-y-6">
-            <Link href="/" className="flex items-center space-x-2 group">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center transform transition-transform group-hover:rotate-12 duration-300 shadow-lg shadow-primary/20">
-                <span className="text-white font-black text-xl italic">H</span>
+            <Link href="/" className="flex items-center space-x-3 group">
+              <div className="relative w-14 h-14 shrink-0 transform transition-transform group-hover:scale-110 duration-300">
+                <Image
+                  src="/logo.png"
+                  alt="Hilux Technology"
+                  fill
+                  className="object-contain"
+                />
               </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">
+              <span className="text-2xl font-black tracking-tighter text-foreground">
                 Hilux <span className="text-primary">Technology</span>
               </span>
             </Link>
